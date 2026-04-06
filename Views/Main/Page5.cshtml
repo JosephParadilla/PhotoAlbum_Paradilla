@@ -1,0 +1,218 @@
+﻿@{
+    ViewData["Title"] = "Page5";
+}
+<head>
+    <link rel="stylesheet" href="~/css/site-custom.css" />
+<div class="main-container">
+
+    <!-- HEADER (Copied from Page1) -->
+    <header class="header-section">
+        <nav class="site-header">
+            <div class="header-left">
+                <div class="menu-wrapper">
+                    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+                    <div id="sideMenu" class="side-nav">
+                        <a href="Index">HOME</a>
+                        <a href="#">FAQS</a>
+                        <a href="#">ACTION</a>
+                        <a href="#">ROMANCE</a>
+                        <a href="#">COMPLETE</a>
+                        <a href="#">ONGOING</a>
+                    </div>
+                </div>
+                <div class="logo">
+                    <a href="index" class="logo-icon">P</a> PhotoAlbum_Paradilla
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="search-bar-wrapper">
+                    <input type="text" id="searchInput" placeholder="Search Game..." />
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="modeToggle" class="mode-btn">🌙 Dark Mode</button>
+            </div>
+        </nav>
+
+        <div class="header-bottom">
+            <h1>GAME</h1>
+            <p class="subtitle">My Top 20 Game Collection</p>
+        </div>
+    </header>
+</head>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="category-wrapper">
+        <a asp-controller="Main" asp-action="Page1" class="btn-category">Anime</a>
+        <a asp-controller="Main" asp-action="Page2" class="btn-category">Hollywood Movies</a>
+        <a asp-controller="Main" asp-action="Page3" class="btn-category">Kdrama</a>
+        <a asp-controller="Main" asp-action="Page4" class="btn-category">Manhwa</a>
+        <a asp-controller="Main" asp-action="Page5" class="btn-category active-category">Game</a>
+    </div>
+
+    <!-- MOVIE GRID -->
+    <div class="anime-grid">
+
+        @{
+            var gameList = new[]
+            {
+                new { Img="Minecraft.jpg", Title="Minecraft", Rating="4.9", Desc="Sandbox survival and creative building game." },
+                new { Img="GTA.jpg", Title="Grand Theft Auto V", Rating="5.0", Desc="Open-world action game set in Los Santos." },
+                new { Img="EldenRing.jpg", Title="Elden Ring", Rating="4.8", Desc="Dark fantasy action RPG with open-world exploration." },
+                new { Img="Cyberpunk.jpg", Title="Cyberpunk 2077", Rating="4.7", Desc="Futuristic RPG set in Night City." },
+                new { Img="GOT.jpg", Title="Ghost Of Tsushima", Rating="4.9", Desc="Samurai action-adventure in feudal Japan." },
+                new { Img="Horizon.jpg", Title="Horizon Forbidden West", Rating="4.6", Desc="Post-apocalyptic world with robotic creatures." },
+                new { Img="Roblox.jpg", Title="Roblox", Rating="4.6", Desc="Online platform to create and play games." },
+                new { Img="Valorant.jpg", Title="Valorant", Rating="4.6", Desc="5v5 tactical first-person shooter." },
+                new { Img="CS2.jpg", Title="Counter-Strike 2", Rating="4.6", Desc="Competitive tactical shooter by Valve." },
+                new { Img="MortalKombat.jpg", Title="Mortal Kombat", Rating="4.6", Desc="Iconic fighting game with brutal finishers." },
+                new { Img="Crossfire.jpg", Title="Crossfire", Rating="4.6", Desc="Classic online first-person shooter." },
+                new { Img="Dota2.jpg", Title="Dota 2", Rating="4.6", Desc="MOBA strategy game with intense team battles." },
+                new { Img="Heroes.jpg", Title="Helmet Heroes", Rating="4.6", Desc="2D side-scrolling MMORPG adventure." },
+                new { Img="Tekken8.jpg", Title="Tekken 8", Rating="4.6", Desc="Next-gen 3D fighting game experience." },
+                new { Img="Flyff.jpg", Title="Flyff", Rating="4.6", Desc="Fantasy MMORPG with flying mechanics." },
+                new { Img="Genshin.jpg", Title="Genshin Impact", Rating="4.6", Desc="Open-world anime-style action RPG." },
+                new { Img="MLBB.jpg", Title="Mobile Legends: Bang Bang", Rating="4.6", Desc="Popular 5v5 mobile MOBA game." },
+                new { Img="PokemonUnite.jpg", Title="Pokemon Unite", Rating="4.6", Desc="Strategic team battle game featuring Pokémon." },
+                new { Img="NBA.jpg", Title="NBA 2K24", Rating="4.6", Desc="Realistic basketball simulation game." },
+                new { Img="Paldo.jpg", Title="Super Ace", Rating="4.6", Desc="Arcade-style competitive action game." }
+                };
+        }
+
+        @foreach (var movie in gameList)
+        {
+            <div class="anime-card"
+                 data-title="@movie.Title.ToLower()"
+                 data-desc="@movie.Desc"
+                 data-img="/image/@movie.Img"
+                 data-rating="@movie.Rating">
+
+                <div class="img-box">
+                    <img src="~/image/@movie.Img" alt="@movie.Title" />
+
+                    <button class="favorite-btn">♥</button>
+
+                    <div class="overlay">
+                        <span class="view-btn">View Details</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3 class="anime-title">@movie.Title</h3>
+                    <div class="star-rating">⭐⭐⭐⭐⭐ <span>@movie.Rating</span></div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="footer-pagination">
+        <div class="pagination-bar">
+            <span class="page-count">Page 1 of 5</span>
+            <a asp-action="Page1" class="page-num">1</a>
+            <a asp-action="Page2" class="page-num">2</a>
+            <a asp-action="Page3" class="page-num">3</a>
+            <a asp-action="Page4" class="page-num">4</a>
+            <a asp-action="Page5" class="page-num active-num">5</a>
+            <a asp-action="Page4" class="page-num">BACK</a>
+            <a asp-action="Page1" class="page-num">FIRST</a>
+        </div>
+    </div>
+
+    <!-- MODAL (Same as Page1) -->
+    <div id="animeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+
+            <div class="modal-flex-container">
+                <div class="modal-left">
+                    <img id="modalImg" src="" alt="Poster" />
+                </div>
+
+                <div class="modal-right">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span id="modalRating" class="modal-rating-badge"></span>
+                    </div>
+                    <hr class="modal-divider" />
+                    <p id="modalDesc"></p>
+
+                    <div class="modal-actions">
+                        <button class="btn-play">▶ Watch Now</button>
+                        <button class="btn-wishlist">+ Add to Library</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+        function toggleMenu() {
+        const menu = document.getElementById("sideMenu");
+        menu.classList.toggle("active");
+    }
+
+    // Search Logic
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".anime-card");
+
+        cards.forEach(card => {
+            let title = card.getAttribute("data-title").toLowerCase();
+            card.style.display = title.includes(filter) ? "block" : "none";
+        });
+    });
+
+    // Mode Toggle (Bonus)
+    const modeBtn = document.getElementById("modeToggle");
+    modeBtn.onclick = () => {
+        document.body.classList.toggle("light-theme");
+        modeBtn.innerText = document.body.classList.contains("light-theme") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    };
+
+    // SEARCH
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        document.querySelectorAll(".anime-card").forEach(card => {
+            let title = card.getAttribute("data-title");
+            card.style.display = title.includes(value) ? "block" : "none";
+        });
+    });
+
+    // FAVORITE
+    document.querySelectorAll(".favorite-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            this.classList.toggle("favorited");
+        });
+    });
+
+    // MODAL
+    const modal = document.getElementById("animeModal");
+
+        document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            let card = this.closest(".anime-card");
+
+            // Set the content
+            document.getElementById("modalImg").src = card.dataset.img;
+            document.getElementById("modalTitle").innerText = card.dataset.title;
+            document.getElementById("modalDesc").innerText = card.dataset.desc;
+            document.getElementById("modalRating").innerText = "⭐ " + card.dataset.rating;
+
+            // Show the modal
+            modal.style.display = "flex";
+        });
+    });
+
+    document.querySelector(".close-btn").onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+</script>

@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - My Photo Album</title>
+
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/HomeStyle.css" />
+
+</head>
+<body>
+    <div class="home-wrapper">
+        <div class="container text-center">
+            <h1 class="main-title">
+                <span class="emoji">📸</span> MY PHOTO ALBUM <span class="highlight">PORTFOLIO</span>
+            </h1>
+
+            <div class="profile-card">
+                <div class="profile-img-container">
+                    <img src="~/image/Profile.jpg" alt="Profile Picture" />
+                </div>
+                <h3 class="profile-name">Joseph M. Paradilla</h3>
+                <p class="profile-tagline">3rd Year IT Student | Photo Collector | Web Designer</p>
+
+                <div class="profile-stats">
+                    <span><strong>5</strong> Categories</span>
+                    <span><strong>100</strong> Collections</span>
+                </div>
+            </div>
+
+            <div class="category-section">
+                <h4 class="section-label">SELECT A CATEGORY</h4>
+                <div class="category-grid">
+                    <a href="/Main/Page1" class="nav-card anime"><span>Anime</span></a>
+                    <a href="/Main/Page2" class="nav-card movies"><span>Movies</span></a>
+                    <a href="/Main/Page3" class="nav-card kdrama"><span>Kdrama</span></a>
+                    <a href="/Main/Page4" class="nav-card manhwa"><span>Manhwa</span></a>
+                    <a href="/Main/Page5" class="nav-card manga"><span>Manga</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

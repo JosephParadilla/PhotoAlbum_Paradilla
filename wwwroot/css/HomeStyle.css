@@ -1,0 +1,112 @@
+﻿/* Home Background */
+body {
+    background-color: #0b0e14; /* Deep dark blue-black */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.home-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at top right, #1c2536, #0b0e14);
+    padding: 40px 0;
+}
+
+/* Title Styling */
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.highlight {
+    color: #00d4ff; /* Neon Blue */
+}
+
+/* Glass-morphism Profile Card */
+.profile-card {
+    background: rgba(28, 37, 54, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 0 auto 50px auto;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        border-color: #00d4ff;
+        cursor: pointer;
+    }
+
+.profile-img-container img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #00d4ff;
+    object-fit: cover;
+    padding: 5px;
+}
+
+.profile-name {
+    margin-top: 15px;
+    font-size: 1.8rem;
+}
+
+.profile-tagline {
+    color: #a0a8b3;
+    font-size: 0.9rem;
+}
+
+.profile-stats {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.85rem;
+    color: #00d4ff;
+}
+
+/* Navigation Grid */
+.category-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.nav-card {
+    text-decoration: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    background: #1c2536;
+    border: 1px solid #333;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 150px;
+    text-align: center;
+}
+
+    .nav-card:hover {
+        background: #00d4ff;
+        color: #0b0e14;
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    }
+
+.section-label {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #555;
+    margin-bottom: 10px;
+}

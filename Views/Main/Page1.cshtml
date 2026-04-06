@@ -1,0 +1,223 @@
+﻿@{
+    ViewData["Title"] = "Page1";
+}
+<head>
+	<link rel="stylesheet" href="~/css/site-custom.css" />
+<div class="main-container">
+
+    <!-- HEADER -->
+    <header class="header-section">
+        <nav class="site-header">
+            <div class="header-left">
+                <div class="menu-wrapper">
+                    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+                    <div id="sideMenu" class="side-nav">
+                        <a href="Index">HOME</a>
+                        <a href="#">FAQS</a>
+                        <a href="#">ACTION</a>
+                        <a href="#">ROMANCE</a>
+                        <a href="#">COMPLETE</a>
+                        <a href="#">ONGOING</a>
+                    </div>
+                </div>
+                <div class="logo">
+                    <a href="index" class="logo-icon">P</a> PhotoAlbum_Paradilla
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="search-bar-wrapper">
+                    <input type="text" id="searchInput" placeholder="Search anime..." />
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="modeToggle" class="mode-btn">🌙 Dark Mode</button>
+            </div>
+        </nav>
+            <div class="header-bottom">
+        <h1>ANIME</h1>
+        <p class="subtitle">My Top 20 Anime Collection</p>
+            </div>
+    </header>
+    </head>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="category-wrapper">
+        <a asp-controller="Main" asp-action="Page1" class="btn-category active-category">Anime</a>
+        <a asp-controller="Main" asp-action="Page2" class="btn-category">Hollywood Movies</a>
+        <a asp-controller="Main" asp-action="Page3" class="btn-category">Kdrama</a>
+        <a asp-controller="Main" asp-action="Page4" class="btn-category">Manhwa</a>
+        <a asp-controller="Main" asp-action="Page5" class="btn-category">Game</a>
+    </div>
+
+   
+
+    <!-- GRID -->
+    <div class="anime-grid" id="animeGrid">
+
+        @{
+            var animeList = new[]
+            {
+                new AnimeInfo { Img="JujutsuKaisen.png", Title="Jujutsu Kaisen", Rating="4.9", Desc="Sorcerers fighting cursed spirits." },
+                new AnimeInfo { Img="Onepiece.jpg", Title="One Piece", Rating="5.0", Desc="Pirates searching for the ultimate treasure." },
+                new AnimeInfo { Img="Naruto.jpg", Title="Naruto", Rating="4.8", Desc="A ninja aiming to become Hokage." },
+                new AnimeInfo { Img="SoloLeveling.png", Title="Solo Leveling", Rating="4.7", Desc="Weak hunter becomes strongest." },
+                new AnimeInfo { Img="DemonSlayer.png", Title="Demon Slayer", Rating="4.9", Desc="A boy fights demons to save his sister." },
+                new AnimeInfo { Img="AttackOnTitan.jpg", Title="Attack on Titan", Rating="4.8", Desc="Humanity vs Titans." },
+                new AnimeInfo { Img="Bleach.jpg", Title="Bleach", Rating="4.7", Desc="Soul reapers and hollows." },
+                new AnimeInfo { Img="DragonBallZ.jpg", Title="Dragon Ball Z", Rating="4.9", Desc="Saiyan warriors defending Earth." },
+                new AnimeInfo { Img="DrStone.jpg", Title="Dr. Stone", Rating="4.6", Desc="Thousands of years after humanity turned to stone, a scientific genius strives to rebuild civilization." },
+                new AnimeInfo { Img="Free.jpg", Title="Free!", Rating="4.6", Desc="A story of friendship and competitive swimming as high school rivals reunite in the water." },
+                new AnimeInfo { Img="Haikyuu.jpg", Title="Haikyuu", Rating="4.6", Desc="A high-energy journey of a determined short player aiming to reach the top of the volleyball world." },
+                new AnimeInfo { Img="Ippo.png", Title="Hajime no Ippo", Rating="4.6", Desc="From bullied high schooler to boxing legend—the grueling journey of Ippo Makunouchi." },
+                new AnimeInfo { Img="KaijuNo8.png", Title="Kaiju No.8", Rating="4.6", Desc="A man working in kaiju cleanup gains the power to transform into a monster to fight back." },
+                new AnimeInfo { Img="Magi.jpg", Title="Magi", Rating="4.6", Desc="An epic Arabian Nights-inspired adventure filled with magic, dungeons, and king-making spirits." },
+                new AnimeInfo { Img="Pokemon.jpg", Title="Pokemon", Rating="4.6", Desc="The classic journey of Ash Ketchum and Pikachu on their quest to become the ultimate Masters." },
+                new AnimeInfo { Img="SakamotoDays.jpg", Title="Sakamoto Days", Rating="4.6", Desc="An assassin legend retires to run a grocery store, but the underworld won't let him stay retired." },
+                new AnimeInfo { Img="Slamdunk.jpg", Title="Slam Dunk", Rating="4.6", Desc="A delinquent finds his passion for basketball to impress a girl, only to discover his true potential." },
+                new AnimeInfo { Img="VinlandSaga.png", Title="Vinland Saga", Rating="4.6", Desc="A brutal and poetic epic of Vikings, revenge, and the search for a land without war." },
+                new AnimeInfo { Img="BlackClover.jpg", Title="Black Clover", Rating="4.6", Desc="In a world where magic is everything, a boy with zero mana strives to become the Wizard King." },
+                new AnimeInfo { Img="SpyXFamily.png", Title="Spy X Family", Rating="4.6", Desc="A master spy, a deadly assassin, and a telepathic child must pretend to be a normal family to save the world." }
+                };
+        }
+
+        @foreach (var anime in animeList)
+        {
+            <div class="anime-card"
+                 data-title="@anime.Title.ToLower()"
+                 data-desc="@anime.Desc"
+                 data-img="/image/@anime.Img"
+                 data-rating="@anime.Rating">
+
+                <div class="img-box">
+                    <img src="~/image/@anime.Img" alt="@anime.Title" />
+
+                    <button class="favorite-btn">♥</button>
+
+                    <div class="overlay">
+                        <span class="view-btn">View Details</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3 class="anime-title">@anime.Title</h3>
+                    <div class="star-rating">⭐⭐⭐⭐⭐ <span>@anime.Rating</span></div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="footer-pagination">
+        <div class="pagination-bar">
+            <span class="page-count">Page 1 of 5</span>
+            <a asp-action="Page1" class="page-num active-num">1</a>
+            <a asp-action="Page2" class="page-num">2</a>
+            <a asp-action="Page3" class="page-num">3</a>
+            <a asp-action="Page4" class="page-num">4</a>
+            <a asp-action="Page5" class="page-num">5</a>
+            <a asp-action="Page2" class="page-num">Next</a>
+            <a asp-action="Page5" class="page-num">Last</a>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="animeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+
+            <div class="modal-flex-container">
+                <div class="modal-left">
+                    <img id="modalImg" src="" alt="Poster" />
+                </div>
+
+                <div class="modal-right">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span id="modalRating" class="modal-rating-badge"></span>
+                        <span class="modal-category-badge">Featured</span>
+                    </div>
+                    <hr class="modal-divider" />
+                    <p id="modalDesc"></p>
+
+                    <div class="modal-actions">
+                        <button class="btn-play">▶ Play Now</button>
+                        <button class="btn-wishlist">+ Add to Library</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+
+        function toggleMenu() {
+        const menu = document.getElementById("sideMenu");
+        menu.classList.toggle("active");
+    }
+
+    // Search Logic
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".anime-card");
+
+        cards.forEach(card => {
+            let title = card.getAttribute("data-title").toLowerCase();
+            card.style.display = title.includes(filter) ? "block" : "none";
+        });
+    });
+
+    // Mode Toggle (Bonus)
+    const modeBtn = document.getElementById("modeToggle");
+    modeBtn.onclick = () => {
+        document.body.classList.toggle("light-theme");
+        modeBtn.innerText = document.body.classList.contains("light-theme") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    };
+
+    // SEARCH
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        document.querySelectorAll(".anime-card").forEach(card => {
+            let title = card.getAttribute("data-title");
+            card.style.display = title.includes(value) ? "block" : "none";
+        });
+    });
+
+    // FAVORITE
+    document.querySelectorAll(".favorite-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            this.classList.toggle("favorited");
+        });
+    });
+
+    // MODAL
+    const modal = document.getElementById("animeModal");
+
+        document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            let card = this.closest(".anime-card");
+
+            // Set the content
+            document.getElementById("modalImg").src = card.dataset.img;
+            document.getElementById("modalTitle").innerText = card.dataset.title;
+            document.getElementById("modalDesc").innerText = card.dataset.desc;
+            document.getElementById("modalRating").innerText = "⭐ " + card.dataset.rating;
+
+            // Show the modal
+            modal.style.display = "flex";
+        });
+    });
+
+    document.querySelector(".close-btn").onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+</script>

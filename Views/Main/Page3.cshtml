@@ -1,0 +1,220 @@
+﻿@{
+    ViewData["Title"] = "Page3";
+}
+<head>
+	<link rel="stylesheet" href="~/css/site-custom.css" />
+<div class="main-container">
+
+<!-- HEADER (Copied from Page1) -->
+<header class="header-section">
+    <nav class="site-header">
+        <div class="header-left">
+            <div class="menu-wrapper">
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+                <div id="sideMenu" class="side-nav">
+                    <a href="Index">HOME</a>
+                    <a href="#">FAQS</a>
+                    <a href="#">ACTION</a>
+                    <a href="#">ROMANCE</a>
+                    <a href="#">COMPLETE</a>
+                    <a href="#">ONGOING</a>
+                </div>
+            </div>
+            <div class="logo">
+                <a href="index" class="logo-icon">P</a> PhotoAlbum_Paradilla
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar-wrapper">
+                <input type="text" id="searchInput" placeholder="Search kdrama..." />
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button id="modeToggle" class="mode-btn">🌙 Dark Mode</button>
+        </div>
+    </nav>
+
+    <div class="header-bottom">
+        <h1>KDRAMA</h1>
+        <p class="subtitle">My Top 20 Kdrama Collection</p>
+    </div>
+</header>
+</head>
+
+<!-- CATEGORY BUTTONS -->
+<div class="category-wrapper">
+    <a asp-controller="Main" asp-action="Page1" class="btn-category">Anime</a>
+    <a asp-controller="Main" asp-action="Page2" class="btn-category">Hollywood Movies</a>
+        <a asp-controller="Main" asp-action="Page3" class="btn-category active-category">Kdrama</a>
+    <a asp-controller="Main" asp-action="Page4" class="btn-category">Manhwa</a>
+    <a asp-controller="Main" asp-action="Page5" class="btn-category">Game</a>
+</div>
+
+<!-- MOVIE GRID -->
+<div class="anime-grid">
+
+    @{
+            var kdramaList = new[]
+            {
+                new { Img="AllOfUsAreDead.jpg", Title="All Of Us Are Dead", Rating="4.9", Desc="High school students struggle to survive a zombie outbreak." },
+                new { Img="WeakHeroClass1.jpg", Title="Weak Hero Class 1", Rating="5.0", Desc="A bullied student fights back to protect his friends." },
+                new { Img="BloodHounds.jpg", Title="BloodHounds", Rating="4.8", Desc="Crime and action collide in a thrilling revenge story." },
+                new { Img="TwinklingWatermelon.jpg", Title="Twinkling Watermelon", Rating="4.7", Desc="Romance and high school drama." },
+                new { Img="BusinessProposal.jpg", Title="Business Proposal", Rating="4.9", Desc="Office romance with hilarious twists." },
+                new { Img="HeadOverHeels.jpg", Title="Head Over Heels", Rating="4.6", Desc="Romantic comedy full of surprises." },
+                new { Img="KingTheLand.jpg", Title="King The Land", Rating="4.6", Desc="Love story in a luxurious hotel." },
+                new { Img="ItsOkayNotToBeOkay.jpg", Title="It's Okay Not To Be Okay", Rating="4.6", Desc="Healing and love between unique personalities." },
+                new { Img="QOT.jpg", Title="Queen Of Tears", Rating="4.6", Desc="Drama, revenge, and royalty." },
+                new { Img="AOS.jpg", Title="Alchemy Of Souls", Rating="4.6", Desc="Fantasy, magic, and forbidden love." },
+                new { Img="ScarletHeart.jpg", Title="Scarlet Heart", Rating="4.6", Desc="Time-traveling romance and palace intrigue." },
+                new { Img="Vincenzo.jpg", Title="Vincenzo", Rating="4.6", Desc="Mafia lawyer mixes crime and comedy." },
+                new { Img="Goblin.jpg", Title="Goblin", Rating="4.6", Desc="Immortal goblin finds love." },
+                new { Img="DAS.jpg", Title="Duty After School", Rating="4.6", Desc="High schoolers with superpowers fight crime." },
+                new { Img="School2017.jpg", Title="School 2017", Rating="4.6", Desc="High school life, love, and friendship." },
+                new { Img="Attorney.jpg", Title="Extraordinary Attorney Woo", Rating="4.6", Desc="A brilliant lawyer navigates life and cases." },
+                new { Img="Kingdom.jpg", Title="Kingdom", Rating="4.6", Desc="Political intrigue and zombie apocalypse." },
+                new { Img="Descendants.jpg", Title="Descendants Of The Sun", Rating="4.6", Desc="Romance and action in the military world." },
+                new { Img="TheGlory.jpg", Title="The Glory", Rating="4.6", Desc="Revenge drama with epic storytelling." },
+                new { Img="Creature.jpg", Title="Gyeongseong Creature", Rating="4.6", Desc="Fantasy horror with rich storyline." }
+                };
+        }
+
+    @foreach (var movie in kdramaList)
+    {
+        <div class="anime-card"
+             data-title="@movie.Title.ToLower()"
+             data-desc="@movie.Desc"
+             data-img="/image/@movie.Img"
+             data-rating="@movie.Rating">
+
+            <div class="img-box">
+                <img src="~/image/@movie.Img" alt="@movie.Title" />
+
+                <button class="favorite-btn">♥</button>
+
+                <div class="overlay">
+                    <span class="view-btn">View Details</span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 class="anime-title">@movie.Title</h3>
+                <div class="star-rating">⭐⭐⭐⭐⭐ <span>@movie.Rating</span></div>
+            </div>
+        </div>
+    }
+
+</div>
+
+    <!-- PAGINATION -->
+    <div class="footer-pagination">
+        <div class="pagination-bar">
+            <span class="page-count">Page 1 of 5</span>
+            <a asp-action="Page1" class="page-num">1</a>
+            <a asp-action="Page2" class="page-num">2</a>
+            <a asp-action="Page3" class="page-num active-num">3</a>
+            <a asp-action="Page4" class="page-num">4</a>
+            <a asp-action="Page5" class="page-num">5</a>
+            <a asp-action="Page4" class="page-num">Next</a>
+            <a asp-action="Page5" class="page-num">Last</a>
+        </div>
+    </div>
+
+<!-- MODAL (Same as Page1) -->
+<div id="animeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+
+        <div class="modal-flex-container">
+            <div class="modal-left">
+                <img id="modalImg" src="" alt="Poster" />
+            </div>
+
+            <div class="modal-right">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span id="modalRating" class="modal-rating-badge"></span>
+                </div>
+                <hr class="modal-divider" />
+                <p id="modalDesc"></p>
+
+                <div class="modal-actions">
+                    <button class="btn-play">▶ Watch Now</button>
+                    <button class="btn-wishlist">+ Add to Library</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+<script>
+
+
+
+        function toggleMenu() {
+        const menu = document.getElementById("sideMenu");
+        menu.classList.toggle("active");
+    }
+
+    // Search Logic
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let cards = document.querySelectorAll(".anime-card");
+
+        cards.forEach(card => {
+            let title = card.getAttribute("data-title").toLowerCase();
+            card.style.display = title.includes(filter) ? "block" : "none";
+        });
+    });
+
+    // Mode Toggle (Bonus)
+    const modeBtn = document.getElementById("modeToggle");
+    modeBtn.onclick = () => {
+        document.body.classList.toggle("light-theme");
+        modeBtn.innerText = document.body.classList.contains("light-theme") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    };
+
+    // SEARCH
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        document.querySelectorAll(".anime-card").forEach(card => {
+            let title = card.getAttribute("data-title");
+            card.style.display = title.includes(value) ? "block" : "none";
+        });
+    });
+
+    // FAVORITE
+    document.querySelectorAll(".favorite-btn").forEach(btn => {
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            this.classList.toggle("favorited");
+        });
+    });
+
+    // MODAL
+    const modal = document.getElementById("animeModal");
+
+        document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+            let card = this.closest(".anime-card");
+
+            // Set the content
+            document.getElementById("modalImg").src = card.dataset.img;
+            document.getElementById("modalTitle").innerText = card.dataset.title;
+            document.getElementById("modalDesc").innerText = card.dataset.desc;
+            document.getElementById("modalRating").innerText = "⭐ " + card.dataset.rating;
+
+            // Show the modal
+            modal.style.display = "flex";
+        });
+    });
+
+    document.querySelector(".close-btn").onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target == modal) modal.style.display = "none"; };
+
+</script>
